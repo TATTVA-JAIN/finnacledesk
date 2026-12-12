@@ -37,14 +37,18 @@ For each question, write two or three sentences in your own words, with one real
 
 Q1. Module 1:
 The application is organised into four layers: the chat UI, FastAPI/CLI, handler, and Gemini client. Each layer has a specific responsibility, keeping the code simple and organised. Both the web and CLI interfaces share the same handler, while Gemini-related tasks are managed separately without introducing unnecessary complexity.
-2.
+2.Module 2:
+I check the RAG citations to see which rulebook sections the AI used and verify that the answer matches the actual rules.The system also filters out citations for rules that were not found.I test this too by checking that a fake rule ID like FIN-099 does not appear as a source.
 3.
 Q4. Module 1:
 If Gemini's API does not  respond or reaches its usage limit then the app automatically tries again up to three times with a gap of 1,2, and then 4 seconds between attempts.If it still does not work, the app displays an error message asking the user to try again.The Wi-Fi done check  is basically a test request sent to Gemini to see whether the API is working. It does not actually check the Wi-Fi connection.
 5.
-6.
+6.Module 1:
+The system mainly uses vector search to find relevant handbook passages.It converts the question into an embedding and compares it with stored passage embeddings using cosine similarity.The top 5 matches are returned.Lists and dictionaries store the search results and details like rule ID,text and similarity score.A set is used to quickly check that citations refer only to rules found during the search.
 Q7. Module1:
-Each response makes one AI call while the system tracks the time taken and token usage including retries. This information is displayed below the response. LangSmith also tracks API costs using the Gemini model details and token usage  
-8.Module 1:
-Implemented call_gemini() to connect with Gemini, handle up to 3 retries with increasing wait times, and return the AI response along with token usage and execution time. Added error handling to show friendly messages if all attempts fail.
+Each response makes one AI call while the system tracks the time taken and token usage including retries. This information is displayed below the response.LangSmith also tracks API costs using the Gemini model details and token usage    
+8.Module 1 and Module 2:
+Implemented call_gemini() to connect with Gemini, handle up to 3 retries with increasing wait times, and return the AI response along with token usage and execution time. Added error handling to show friendly messages if all attempts fail.I built a system that can answer questions based on a financial rulebook. It searches for the most relevant sections, sends them to Gemini to generate an answer and shows the original sources so users can check whether the answer is correct.
+
+
 
