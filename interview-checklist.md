@@ -35,11 +35,16 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+Q1. Module 1:
+The application is organised into four layers: the chat UI, FastAPI/CLI, handler, and Gemini client. Each layer has a specific responsibility, keeping the code simple and organised. Both the web and CLI interfaces share the same handler, while Gemini-related tasks are managed separately without introducing unnecessary complexity.
 2.
 3.
-4.
+Q4. Module 1:
+If Gemini's API does not  respond or reaches its usage limit then the app automatically tries again up to three times with a gap of 1,2, and then 4 seconds between attempts.If it still does not work, the app displays an error message asking the user to try again.The Wi-Fi done check  is basically a test request sent to Gemini to see whether the API is working. It does not actually check the Wi-Fi connection.
 5.
 6.
-7.
-8.
+Q7. Module1:
+Each response makes one AI call while the system tracks the time taken and token usage including retries. This information is displayed below the response. LangSmith also tracks API costs using the Gemini model details and token usage  
+8.Module 1:
+Implemented call_gemini() to connect with Gemini, handle up to 3 retries with increasing wait times, and return the AI response along with token usage and execution time. Added error handling to show friendly messages if all attempts fail.
+
