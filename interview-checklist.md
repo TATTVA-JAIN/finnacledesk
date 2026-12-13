@@ -39,22 +39,33 @@ Q1. Module 1:
 The application is organised into four layers: the chat UI, FastAPI/CLI, handler, and Gemini client. Each layer has a specific responsibility, keeping the code simple and organised. Both the web and CLI interfaces share the same handler, while Gemini-related tasks are managed separately without introducing unnecessary complexity.
 Module 3a:
  The MCP server hosts the claims tool separately, so it can enforce that employees see only their own claims and be tested independently
-2.Module 2:
+Module 3b:
+We added a guard and a LangGraph agent.The guard checks security and privacy before the AI is called.The agent manages AI and tool calls with a limit of 4 calls.This keeps each part of the system separate and makes the code easier to manage and test.
+Q2.Module 2:
 I check the RAG citations to see which rulebook sections the AI used and verify that the answer matches the actual rules.The system also filters out citations for rules that were not found.I test this too by checking that a fake rule ID like FIN-099 does not appear as a source.
-3. Module 3a:  
-The system can only access the claims of the person asking the question.It does not accept another employee's ID and uses the logged in user details instead.It also checks requests before sending them to the AI,limits tool calls to four and follows the actual claim rules to decide whether manager approval is needed.
+Q3. Module 3a and 3b:  
+The system can only access the claims of the person asking the question. It uses the logged-in user's details instead of accepting an employee ID. It also checks requests before calling the AI, limits AI calls to four and follows the actual claim rules to decide whether manager approval is needed.
 Q4. Module 1:
 If Gemini's API does not  respond or reaches its usage limit then the app automatically tries again up to three times with a gap of 1,2, and then 4 seconds between attempts.If it still does not work, the app displays an error message asking the user to try again.The Wi-Fi done check  is basically a test request sent to Gemini to see whether the API is working. It does not actually check the Wi-Fi connection.
-5. Module 1 and 3a:
+Q5. Module 1 and 3a:
 The model gets the user question along with the relevant handbook sections.The project uses dummy data and API keys are stored in .env.For claims the system gets the user ID from trusted metadata and not from the chat message.
-6.Module 1:
+Q6.Module 1:
 The system mainly uses vector search to find relevant handbook passages.It converts the question into an embedding and compares it with stored passage embeddings using cosine similarity.The top 5 matches are returned.Lists and dictionaries store the search results and details like rule ID,text and similarity score.A set is used to quickly check that citations refer only to rules found during the search.
+Module 3b:
+The system uses LangGraph to manage how the AI and tools work together. It has a model node and a tool node, with routing to decide what happens next. We also limit it to 4 AI calls to prevent it from running endlessly. Before the agent starts, the guard checks for other employees' IDs and blocks such requests.
 Q7. Module1:
-Each response makes one AI call while the system tracks the time taken and token usage including retries. This information is displayed below the response.LangSmith also tracks API costs using the Gemini model details and token usage    
-8.Module 1 and Module 2:
-Implemented call_gemini() to connect with Gemini, handle up to 3 retries with increasing wait times, and return the AI response along with token usage and execution time. Added error handling to show friendly messages if all attempts fail.I built a system that can answer questions based on a financial rulebook. It searches for the most relevant sections, sends them to Gemini to generate an answer and shows the original sources so users can check whether the answer is correct.
+Each response makes one AI call while the system tracks the time taken and token usage including retries. This information is displayed below the response.LangSmith also tracks API costs using the Gemini model details and token usage
+Module 3B:
+A normal tool-based answer usually takes 2 AI calls.The first call decides which tool to use and the second uses the tool result to generate the answer.Sometimes it takes 3 calls if another tool is needed.Each call adds to the token usage and cost.We can track the time and token usage in the reply while LangSmith records the overall cost and response time.    
+Q8.Module 1 and Module 2:
+Implemented call_gemini() to connect with Gemini and handles up to 3 retries with increasing wait times and return the AI response along with token usage and execution time.Added error handling to show friendly messages if all attempts fail.I built a system that can answer questions based on a financial rulebook. It searches for the most relevant sections, sends them to Gemini to generate an answer and shows the original sources so users can check whether the answer is correct.
 Module 3a:
 We added the get_my_expense_claims tool to the MCP server.It automatically identifies the employee from system metadata and only fetches their claims.It returns all 9 fields with the latest claims first and an empty list if no claims are found.
+Module 3b:
+dont mention file names
+We built a guard that blocks requests for other employees data before the AI is called.We also used LangGraph to manage the AI and tool calls with a limit of 4 calls to prevent endless loops.
+
+
 
 
 
