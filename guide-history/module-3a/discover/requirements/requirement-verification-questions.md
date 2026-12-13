@@ -58,9 +58,9 @@ When a call comes with no asker in _meta, the error message should say:
 - **A) "No asker_id in request metadata"** (recommended - specific and clear)
 - B) "Unauthorized: asker required"
 - C) "Missing asker"
-- D) Other (please describe)
+- D) Other (please describe) 
 
-**Recommended:** A
+**Recommended:** A and B
 **Reason:** The test checks that "asker" appears in the error message (case-insensitive). Option A is clearest for debugging.
 
 [Answer]:
