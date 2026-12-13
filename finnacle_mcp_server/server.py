@@ -5,8 +5,10 @@ the tool's name, its description (the docstring) and its inputs (the parameters)
 so write the description for the model: what the tool returns, and in what format.
 """
 
+import csv
 import json
 import logging
+from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -52,3 +54,53 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """Input validation for get_my_expense_claims. No fields: the model cannot specify an employee."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    This tool takes no input. It returns a JSON list of the asker's own expense claims,
+    sorted newest first (by submission date).
+
+    Each claim has these fields:
+    - claim_id: the claim's unique ID, for example EXP-0027
+    - employee_id: who submitted the claim, for example E012
+    - expense_date: when the expense occurred, in YYYY-MM-DD format
+    - vendor: the vendor or merchant name
+    - category: expense category (meal, local_conveyance, client_entertainment, etc.)
+    - amount: expense amount in rupees (integer or float)
+    - status: approval status (pending, approved, rejected)
+    - decided_by: who approved or rejected (may be empty for pending claims)
+    - submitted_on: when the claim was submitted, in YYYY-MM-DD format
+
+    The tool returns only the claims where employee_id matches the asker. An employee
+    never sees another employee's claims.
+    """
+    asker_id = asker_id_from(ctx)
+    if asker_id is None:
+        raise ValueError("No asker_id in request metadata")
+    
+    logger.info("get_my_expense_claims called by %s", asker_id)
+    
+    # Read the expense claims CSV file
+    claims_file = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    
+    with open(claims_file, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        all_claims = list(reader)
+    
+    # Filter: only claims where employee_id matches the asker
+    my_claims = [claim for claim in all_claims if claim["employee_id"] == asker_id]
+    
+    # Sort by submitted_on descending (newest first)
+    # YYYY-MM-DD strings sort correctly lexicographically
+    my_claims_sorted = sorted(my_claims, key=lambda c: c["submitted_on"], reverse=True)
+    
+    return json.dumps(my_claims_sorted, ensure_ascii=False)
+
