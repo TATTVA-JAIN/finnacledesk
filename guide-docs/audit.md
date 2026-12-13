@@ -111,3 +111,44 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 4: deciding a claim in code\"."
 **Done:** Implemented decide_claim() with all three rules, all tests pass
 **Decision:** Code complete, moving to Finish stage
+
+
+## Finish, 2026-12-13T16:02:03Z
+**Student said:** (commit requested)
+**Done:** Module 4 committed with message "Module 4: deciding a claim in code"
+**Decision:** Module 4 complete
+
+---
+
+## Module 4 Summary
+
+**What was built:**
+Implemented `decide_claim()` in `claim_rules.py` with three financial rules enforced in pure Python:
+- FIN-001: Meal limit validation by employee grade (₹1,500/₹2,000/₹2,500)
+- FIN-003: 30-day deadline enforcement (30 days passes, 31 fails)
+- FIN-008: Duplicate detection using normalized vendor + date matching
+
+**Key implementation details:**
+- Helper function `_normalize_vendor()` for case-insensitive, space-collapsed comparison
+- Duplicate set built once for O(1) lookup performance
+- Date arithmetic using `datetime.date` objects, never strings
+- Conservative approval logic: anything unclear goes to manager review
+- Each check records what was compared for audit trail
+
+**Safety guarantees:**
+- Pure function: no AI calls, no file I/O, no database, no system clock
+- Code-based decision: cannot be manipulated like an AI model
+- All inputs arrive as arguments: deterministic and testable
+
+**Verification results:**
+- ✅ 11/11 Module 4 unit tests passed
+- ✅ 43/43 total tests passed (no regressions)
+- ✅ Integration test: RC-14 approved automatically (AUTO-001)
+- ✅ All code quality checks passed
+- ✅ No API keys in staged files
+
+**Files changed:** 8 files, 622 insertions, 1 deletion
+- `claim_rules.py` (implementation)
+- 7 guide documentation files
+
+**Commit:** 249e413 "Module 4: deciding a claim in code"
