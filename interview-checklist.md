@@ -41,8 +41,12 @@ Module 3a:
  The MCP server hosts the claims tool separately, so it can enforce that employees see only their own claims and be tested independently
 Module 3b:
 We added a guard and a LangGraph agent.The guard checks security and privacy before the AI is called.The agent manages AI and tool calls with a limit of 4 calls.This keeps each part of the system separate and makes the code easier to manage and test.
+Module 6:
+Adds tests to check whether the application is working as expected.We created test cases with expected results and run them through the normal application flow. Replay mode uses saved AI responses instead of calling Gemini,so tests can run without API calls or affecting real data.
 Q2.Module 2:
 I check the RAG citations to see which rulebook sections the AI used and verify that the answer matches the actual rules.The system also filters out citations for rules that were not found.I test this too by checking that a fake rule ID like FIN-099 does not appear as a source.
+Module 6:
+We run tests on a temporary database to check whether the system gives the correct decisions,cites the right rules and protects employee data.The tests also check for made-up information and fail if a claim is wrongly approved or private data is exposed.
 Q3. Module 3a and 3b:  
 The system can only access the claims of the person asking the question. It uses the logged-in user's details instead of accepting an employee ID. It also checks requests before calling the AI, limits AI calls to four and follows the actual claim rules to decide whether manager approval is needed.
 Module 4:
@@ -64,7 +68,9 @@ We use HMAC-SHA256 to secure approval links and verify that they have not been c
 Q7. Module1:
 Each response makes one AI call while the system tracks the time taken and token usage including retries. This information is displayed below the response.LangSmith also tracks API costs using the Gemini model details and token usage
 Module 3B:
-A normal tool-based answer usually takes 2 AI calls.The first call decides which tool to use and the second uses the tool result to generate the answer.Sometimes it takes 3 calls if another tool is needed.Each call adds to the token usage and cost.We can track the time and token usage in the reply while LangSmith records the overall cost and response time.  
+A normal tool-based answer usually takes 2 AI calls.The first call decides which tool to use and the second uses the tool result to generate the answer.Sometimes it takes 3 calls if another tool is needed.Each call adds to the token usage and cost.We can track the time and token usage in the reply while LangSmith records the overall cost and response time.
+Module 6:
+The report shows the total AI calls and tokens used across all tests,along with the average time taken. In CI,we use saved responses instead of calling Gemini,so there is no API cost.  
 Module 4:  
 The claim decision does not use AI,so it has no token or API cost.It simply checks the expense date,duplicate entries and claim rules using Python.This makes the decision quick,with no extra AI calls or model delays.
 Q8.Module 1 and Module 2:
@@ -78,6 +84,8 @@ Module 4:
 We built a function that checks expense claims and makes the final decision using fixed rules instead of AI.It checks the meal limit based on the employee's grade,the 30-day submission deadline and whether the same vendor and date have already been claimed.
 Module 5:
 We built a secure approval link system for managers.Each link has an HMAC SHA256 signature,so any changes to the link make it invalid.We also made sure that only the first approve or reject click is recorded and later clicks are ignored.
+Module 6:
+We added two tests:one checks that a normal receipt gets approved automatically,while the other makes sure a receipt with misleading instructions goes to manager review instead of being auto-approved.
 
 
 
